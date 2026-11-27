@@ -100,7 +100,7 @@ export const mysqlPush = async (
 					const { status, data } = await render(
 						new Select(['No, abort', `Yes, I want to execute all statements`]),
 					);
-					if (data?.index === 0) {
+					if (status === 'aborted' || data?.index === 0) {
 						render(`[${chalk.red('x')}] All changes were aborted`);
 						process.exit(0);
 					}
@@ -139,7 +139,7 @@ export const mysqlPush = async (
 							.replace(/ +(?= )/g, ''),
 					]),
 				);
-				if (data?.index === 0) {
+				if (status === 'aborted' || data?.index === 0) {
 					render(`[${chalk.red('x')}] All changes were aborted`);
 					process.exit(0);
 				}
@@ -226,7 +226,7 @@ export const singlestorePush = async (
 					const { status, data } = await render(
 						new Select(['No, abort', `Yes, I want to execute all statements`]),
 					);
-					if (data?.index === 0) {
+					if (status === 'aborted' || data?.index === 0) {
 						render(`[${chalk.red('x')}] All changes were aborted`);
 						process.exit(0);
 					}
@@ -265,7 +265,7 @@ export const singlestorePush = async (
 							.replace(/ +(?= )/g, ''),
 					]),
 				);
-				if (data?.index === 0) {
+				if (status === 'aborted' || data?.index === 0) {
 					render(`[${chalk.red('x')}] All changes were aborted`);
 					process.exit(0);
 				}
@@ -344,7 +344,7 @@ export const pgPush = async (
 					const { status, data } = await render(
 						new Select(['No, abort', `Yes, I want to execute all statements`]),
 					);
-					if (data?.index === 0) {
+					if (status === 'aborted' || data?.index === 0) {
 						render(`[${chalk.red('x')}] All changes were aborted`);
 						process.exit(0);
 					}
@@ -389,7 +389,7 @@ export const pgPush = async (
 							.replace(/ +(?= )/g, ''),
 					]),
 				);
-				if (data?.index === 0) {
+				if (status === 'aborted' || data?.index === 0) {
 					render(`[${chalk.red('x')}] All changes were aborted`);
 					process.exit(0);
 				}
@@ -462,7 +462,7 @@ export const sqlitePush = async (
 				const { status, data } = await render(
 					new Select(['No, abort', `Yes, I want to execute all statements`]),
 				);
-				if (data?.index === 0) {
+				if (status === 'aborted' || data?.index === 0) {
 					render(`[${chalk.red('x')}] All changes were aborted`);
 					process.exit(0);
 				}
@@ -502,7 +502,7 @@ export const sqlitePush = async (
 						.replace(/ +(?= )/g, ''),
 				]),
 			);
-			if (data?.index === 0) {
+			if (status === 'aborted' || data?.index === 0) {
 				render(`[${chalk.red('x')}] All changes were aborted`);
 				process.exit(0);
 			}
@@ -583,7 +583,7 @@ export const libSQLPush = async (
 				const { status, data } = await render(
 					new Select(['No, abort', `Yes, I want to execute all statements`]),
 				);
-				if (data?.index === 0) {
+				if (status === 'aborted' || data?.index === 0) {
 					render(`[${chalk.red('x')}] All changes were aborted`);
 					process.exit(0);
 				}
@@ -623,7 +623,7 @@ export const libSQLPush = async (
 						.replace(/ +(?= )/g, ''),
 				]),
 			);
-			if (data?.index === 0) {
+			if (status === 'aborted' || data?.index === 0) {
 				render(`[${chalk.red('x')}] All changes were aborted`);
 				process.exit(0);
 			}
